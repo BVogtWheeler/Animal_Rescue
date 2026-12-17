@@ -1,6 +1,5 @@
-CSS
 /* =========================================
-   1. COLOR PALETTE & FONTS (4 Colors, 2 Fonts)
+   1. COLOR PALETTE & FONTS (4 Main Colors, 2 Fonts)
    ========================================= */
 :root {
     --color-primary: #2B5B4E;    /* Deep Forest Teal (Header, Headings, Accents) */
@@ -38,6 +37,17 @@ img, video, audio {
     margin: 1rem 0;
 }
 
+figure {
+    margin: 1rem 0;
+}
+
+figcaption {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+    color: var(--color-text);
+}
+
 audio {
     width: 100%;
     max-width: 640px;
@@ -64,7 +74,7 @@ h2 {
     padding-bottom: 0.35rem;
 }
 
-h2:first-of-type {
+section:first-of-type h2 {
     margin-top: 0;
 }
 
@@ -159,6 +169,10 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
+section {
+    overflow: hidden;
+}
+
 /* Footer */
 footer {
     background-color: var(--color-primary);
@@ -170,7 +184,7 @@ footer {
 }
 
 footer p {
-    margin: 0;
+    margin: 0.25rem 0;
 }
 
 /* =========================================
@@ -206,11 +220,16 @@ footer p {
         margin: 2rem auto;
     }
 
-    /* Float images beside text on wider screens */
-    main img {
+    /* Float images and figures beside text on wider screens */
+    main > section > img,
+    main figure {
         float: right;
         width: 320px;
         margin: 0.25rem 0 1rem 1.5rem;
+    }
+
+    main figure img {
+        margin: 0;
     }
 
     /* Clear floats before each major section heading */
