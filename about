@@ -1,11 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Twin Cities Animal Rescue</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+  <header>
+    <h1>About Twin Cities Animal Rescue</h1>
+    <p>Compassion, commitment, and a community that cares.</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Our Programs</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Get Involved</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Our Story</h2>
+      <img src="images/rescue-logo_c.jpg" alt="Twin Cities members working together to support animal rescue" width="400">
+      <p>
+        Twin Cities Animal Rescue is a nonprofit organization dedicated to helping animals in need. 
+        We believe that every animal deserves kindness, protection, and the opportunity to find a loving home.
+      </p>
+      <p>
+        Through adoption, foster care, volunteer opportunities, and community partnerships, 
+        we work to create positive changes for animals and the people who care about them.
+      </p>
+    </section>
+
+    <section>
+      <h2>Our Core Values</h2>
+      <ul>
+        <li>
+          <strong>Compassion:</strong> We treat every animal and person with kindness and respect.
+        </li>
+        <li>
+          <strong>Responsibility:</strong> We promote responsible animal care and adoption.
+        </li>
+        <li>
+          <strong>Community:</strong> We believe positive change happens when people work together.
+        </li>
+        <li>
+          <strong>Transparency:</strong> We value honesty and accountability in our work.
+        </li>
+        <li>
+          <strong>Commitment:</strong> We remain dedicated to improving the lives of animals in need.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Our Twin Cities Partners</h2>
+      <p>
+        Strong partnerships help us expand our reach and provide better support for animals. 
+        We appreciate the organizations and individuals who share our commitment.
+      </p>
+      <ul>
+        <li>Petco</li>
+        <li>Family Pet Clinic of Grapevine</li>
+        <li>World Wildlife Federation</li>
+        <li>ASPCA</li>
+      </ul>
+      <p>
+        Interested in becoming a Twin Cities Animal Rescue partner? 
+        <a href="contact.html">Reach out to our organization.</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; Twin Cities Animal Rescue. All rights reserved.</p>
+    <p>Helping animals. Strengthening communities.</p>
+  </footer>
 
 </body>
 </html>
