@@ -3,9 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Our Programs | Twin Cities Animal Rescue</title>
+    <!-- Load 2 Clean Google Fonts: Lora (Headings) & Open Sans (Body) -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. COLOR PALETTE & FONTS (4 Colors, 2 Fonts)
+           ========================================= */
+        :root {
+            --color-primary: #2B5B4E;    /* Deep Forest Teal (Header, Headings, Accents) */
+            --color-secondary: #D96B43;  /* Warm Terracotta (Buttons, Highlights) */
+            --color-bg: #F9F8F6;         /* Soft Warm Off-White (Page Background) */
+            --color-surface: #FFFFFF;    /* Crisp White (Content Cards) */
+            --color-text: #2D3134;       /* Dark Charcoal (Easy-to-read body text) */
+
+            --font-heading: 'Lora', Georgia, serif;
+            --font-body: 'Open Sans', system-ui, sans-serif;
+        }
+
+        /* =========================================
+           2. BASE / MOBILE-FIRST STYLES
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        img, video, audio {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 640px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-primary);
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            color: var(--color-surface);
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 0.35rem;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            margin-top: 1.25rem;
+            margin-bottom: 0.35rem;
+            color: var(--color-secondary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Lists */
+        ol, ul {
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Links */
+        main a {
+            color: var(--color-secondary);
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        main a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-surface);
+            padding: 2rem 1.25rem;
+            text-align: center;
+        }
+
+        header p {
+            margin-bottom: 0;
+            opacity: 0.95;
+        }
+
+        /* Navigation (Stacked vertically on mobile for easy tapping) */
+        nav {
+            background-color: var(--color-surface);
+            border-bottom: 1px solid #E2E0DC;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav li {
+            margin: 0;
+            border-bottom: 1px solid #F0EEEA;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.85rem 1.25rem;
+            text-decoration: none;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-align: center;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            background-color: var(--color-secondary);
+            color: var(--color-surface);
+        }
+
+        /* Main Content Container */
+        main {
+            background-color: var(--color-surface);
+            padding: 1.5rem 1.25rem;
+            margin: 1rem auto;
+            width: 92%;
+            max-width: 900px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-surface);
+            text-align: center;
+            padding: 1.5rem 1.25rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* =========================================
+           3. MEDIA QUERY FOR LARGER SCREENS (Tablets & Desktops)
+           ========================================= */
+        @media (min-width: 768px) {
+            header {
+                padding: 3rem 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            /* Switch navigation from stacked list to horizontal bar */
+            nav ul {
+                flex-direction: row;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            nav li {
+                border-bottom: none;
+            }
+
+            nav a {
+                padding: 1rem 1.5rem;
+            }
+
+            /* Give main content more breathing room on larger screens */
+            main {
+                padding: 2.5rem 3rem;
+                margin: 2rem auto;
+            }
+
+            /* Float images beside text on wider screens */
+            main img {
+                float: right;
+                width: 320px;
+                margin: 0.25rem 0 1rem 1.5rem;
+            }
+
+            /* Clear floats before each major section heading */
+            h2 {
+                clear: both;
+                font-size: 1.75rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-</body>
-</html>
+    <header>
+        <h1>Our Programs and Services</h1>
+        <p>Discover how you can help animals find brighter futures.</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Our Programs</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Get Involved</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <h2>Our Adoption Process</h2>
+
+        <img src="images/rescue-pet-spotlight_c.png"
+             alt="A rescued animal meeting a potential adopter"
+             width="400">
+
+        <p>
+            Adoption gives animals the opportunity to become
+            part of a loving family. We work with potential
+            adopters to help create safe and lasting matches.
+        </p>
+
+        <ol>
+            <li>Explore available animals.</li>
+            <li>Complete an adoption interest inquiry.</li>
+            <li>Meet the animal and learn about its needs.</li>
+            <li>Complete the organization's adoption review.</li>
+            <li>Welcome your new companion home.</li>
+        </ol>
+
+        <h2>Our Foster Program</h2>
+
+        <p>
+            Foster families provide temporary homes for animals
+            while they wait for permanent adoption.
+            Fostering gives animals a comfortable environment
+            and helps them prepare for their next chapter.
+        </p>
+
+        <ul>
+            <li>Provide a safe and caring temporary home.</li>
+            <li>Offer daily attention and companionship.</li>
+            <li>Help animals adjust to a home environment.</li>
+            <li>Share updates about the animal when requested.</li>
+        </ul>
+
+        <h2>Volunteer Opportunities</h2>
+
+        <img src="images/rescue-volunteer_c.png"
+             alt="Community volunteers helping care for rescued animals"
+             width="400">
+
+        <p>
+            Volunteers are an important part of our mission.
+            We welcome people who want to contribute their
+            skills and time.
+        </p>
+
+        <h3>Animal Care Volunteers</h3>
+        <p>
+            Assist with feeding, cleaning, enrichment,
+            and general animal care.
+        </p>
+
+        <h3>Twin Cities Outreach Volunteers</h3>
+        <p>
+            Help spread awareness about adoption,
+            fostering, and responsible pet ownership.
+        </p>
+
+        <h3>Event Volunteers</h3>
+        <p>
+            Support adoption events, fundraising activities,
+            and community education programs.
+        </p>
+
+        <h3>Administrative Volunteers</h3>
+        <p>
+            Assist with organizing records, responding to
+            inquiries, and supporting daily operations.
+        </p>
+
+        <h2>Learn More About Helping</h2>
+
+        <p>
+            Interested in becoming an adopter, foster family,
+            or volunteer?
+            <a href="contact.html">Complete our interest form.</a>
+        </p>
+
+        <h2>Our Mission in Action</h2>
+
+        <p>
+            Listen to our nonprofit introduction to learn
+            more about our work.
+        </p>
+
+        <video width="640" height="360" controls>
+            <source src="media/Rescue-Message_C.mp4" 
+                    type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <audio controls>
+            <source src="media/rescue-message_c.mp3"
+                    type="audio/mpeg">
+            Your browser does not support the audio element.
