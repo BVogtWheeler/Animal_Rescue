@@ -41,6 +41,7 @@ let checkedIds = [];
 // =========================================
 document.addEventListener("DOMContentLoaded", () => {
   setupProgramInterestLinks();
+
   loadChecklistState();
   renderChecklist();
   updateProgressBar();
@@ -49,22 +50,30 @@ document.addEventListener("DOMContentLoaded", () => {
   loadFormDraft();
   setupFormValidation();
 });
+
+// =========================================
+// 3. CROSS-PAGE PROGRAM LINKS (services.html -> contact.html)
+// =========================================
 function setupProgramInterestLinks() {
   const interestLinks = document.querySelectorAll("a[data-interest]");
   if (!interestLinks.length) return;
 
   interestLinks.forEach((link) => {
     link.addEventListener("click", () => {
-      const selectedInterest = link.dataset.interest;
       const existingDraft = JSON.parse(localStorage.getItem(STORAGE_KEYS.formDraft) || "{}");
-      existingDraft.interest = selectedInterest;
+      existingDraft.interest = link.dataset.interest;
+
+      if (link.dataset.role) {
+        existingDraft.message = `I am interested in helping as a ${link.dataset.role}.`;
+      }
+
       localStorage.setItem(STORAGE_KEYS.formDraft, JSON.stringify(existingDraft));
     });
   });
 }
 
 // =========================================
-// 3. CHECKLIST & PROGRESS BAR FUNCTIONS
+// 4. CHECKLIST & PROGRESS BAR FUNCTIONS
 // =========================================
 function loadChecklistState() {
   const saved = localStorage.getItem(STORAGE_KEYS.checklist);
@@ -169,14 +178,20 @@ function setupChecklistEvents() {
 }
 
 // =========================================
-// 4. FORM STORAGE & VALIDATION FUNCTIONS
+// 5. FORM STORAGE & VALIDATION FUNCTIONS
 // =========================================
 function saveFormDraft() {
+  const nameEl = document.getElementById("name");
+  if (!nameEl) return;
+
   const draft = {
-    name: document.getElementById("name").value,
+    name: nameEl.value,
     email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
     interest: document.getElementById("interest").value,
-    availability: document.getElementById("availability").value
+    availability: document.getElementById("availability").value,
+    experience: document.getElementById("experience").value,
+    message: document.getElementById("message").value
   };
   localStorage.setItem(STORAGE_KEYS.formDraft, JSON.stringify(draft));
 }
@@ -188,16 +203,26 @@ function loadFormDraft() {
   const draft = JSON.parse(saved);
   const nameEl = document.getElementById("name");
   const emailEl = document.getElementById("email");
+  const phoneEl = document.getElementById("phone");
   const interestEl = document.getElementById("interest");
   const availabilityEl = document.getElementById("availability");
-  
-  if (draft.name && nameE1) nameE1.value = draft.name;
-  if (draft.email && emailE1) emailE1.value = draft.email;
-  if (draft.interest && interestE1) {
-    interestE1.value = draft.interest;
-    clearFieldError(interest);
+  const experienceEl = document.getElementById("experience");
+  const messageEl = document.getElementById("message");
+
+  if (draft.name && nameEl) nameEl.value = draft.name;
+  if (draft.email && emailEl) emailEl.value = draft.email;
+  if (draft.phone && phoneEl) phoneEl.value = draft.phone;
+  if (draft.interest && interestEl) {
+    interestEl.value = draft.interest;
+    clearFieldError("interest");
   }
-  if (draft.availability && availabilityE1) availabilityE1.value = draft.availability;
+  if (draft.availability && availabilityEl) availabilityEl.value = draft.availability;
+  if (draft.experience && experienceEl) experienceEl.value = draft.experience;
+  if (draft.message && messageEl) messageEl.value = draft.message;
+}
+
+function clearFormDraft() {
+  localStorage.removeItem(STORAGE_KEYS.formDraft);
 }
 
 function showFieldError(fieldId, message) {
@@ -310,199 +335,3 @@ function validateAllFields() {
   );
 }
 
-function setupFormValidation() {
-  const form = document.getElementById("interest-form");
-  const feedback = document.getElementById("form-feedback");
-  if (!form) return;
-
-  // Save draft & clear errors live as the user types/selects
-  form.addEventListener("input", (event) => {
-    saveFormDraft();
-    const id = event.target.id;
-    if (id === "name") validateName();
-    if (id === "email") validateEmail();
-    if (id === "phone") validatePhone();
-    if (id === "message") validateMessage();
-  });
-
-  form.addEventListener("change", (event) => {
-    saveFormDraft();
-    const id = event.target.id;
-    if (id === "interest") validateSelect("interest", "Please select how you would like to help.");
-    if (id === "availability") validateSelect("availability", "Please choose your general availability.");
-  });
-
-  // Prevent invalid submission and show clear feedback
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (!validateAllFields()) {
-      feedback.hidden = false;
-      feedback.className = "form-banner error";
-      feedback.textContent = "Please fix the highlighted fields below before submitting your form.";
-      const firstInvalid = form.querySelector(".input-invalid");
-      if (firstInvalid) firstInvalid.focus();
-      return;
-    }
-
-    const userName = document.getElementById("name").value.trim();
-    const interestSelect = document.getElementById("interest");
-    const chosenProgram = interestSelect.options[interestSelect.selectedIndex].text;
-
-    feedback.hidden = false;
-    feedback.className = "form-banner success";
-    feedback.textContent = Thank you, ${userName}! Your interest in "${chosenProgram}" has been recorded. Our team will reach out soon.;
-});
-}
-### 3. CSS to Add to `styles.css`
-Append this block to the bottom of your **`styles.css`** file (before `@media (min-width: 768px)`) so the progress bar, checklist cards, and inline error messages match your existing 4-color palette:
-
-```css
-/* =========================================
-   READINESS CHECKLIST & PROGRESS BAR
-   ========================================= */
-.progress-wrapper {
-    background-color: var(--color-bg);
-    border: 1px solid #D8D5CF;
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.25rem;
-}
-
-.progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.6rem;
-    font-weight: 700;
-    color: var(--color-primary);
-}
-
-.progress-track {
-    width: 100%;
-    height: 16px;
-    background-color: #E2E0DC;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 0.6rem;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background-color: var(--color-secondary);
-    transition: width 0.3s ease;
-}
-
-.status-text {
-    margin-bottom: 0;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--color-primary);
-}
-
-.secondary-btn {
-    background-color: transparent;
-    color: var(--color-primary);
-    border: 1px solid var(--color-primary);
-    border-radius: 6px;
-    padding: 0.35rem 0.75rem;
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.secondary-btn:hover {
-    background-color: var(--color-primary);
-    color: var(--color-surface);
-}
-
-.checklist {
-    list-style: none;
-    padding-left: 0;
-    margin-bottom: 1.5rem;
-}
-
-.checklist-item {
-    background-color: var(--color-bg);
-    border: 1px solid #D8D5CF;
-    border-radius: 8px;
-    margin-bottom: 0.75rem;
-    transition: border-color 0.2s, background-color 0.2s;
-}
-
-.checklist-item.completed {
-    border-color: var(--color-primary);
-    background-color: #F1F6F4;
-}
-
-.checklist-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.9rem 1rem;
-    margin-bottom: 0;
-    cursor: pointer;
-}
-
-.checklist-label input[type="checkbox"] {
-    width: 1.2rem;
-    height: 1.2rem;
-    margin-top: 0.2rem;
-    accent-color: var(--color-primary);
-    cursor: pointer;
-}
-
-.checklist-text strong {
-    display: block;
-    color: var(--color-primary);
-}
-
-.checklist-item.completed .checklist-text strong {
-    text-decoration: line-through;
-}
-
-.checklist-text small {
-    display: block;
-    font-weight: 400;
-    color: var(--color-text);
-}
-
-/* =========================================
-   FORM VALIDATION FEEDBACK
-   ========================================= */
-.error-message {
-    display: block;
-    color: #B42318;
-    font-size: 0.875rem;
-    font-weight: 600;
-    margin-top: 0.35rem;
-    min-height: 1.1em;
-}
-
-.input-invalid {
-    border: 2px solid #B42318 !important;
-    background-color: #FFF8F7 !important;
-}
-
-.form-banner {
-    padding: 0.9rem 1.1rem;
-    border-radius: 8px;
-    margin-bottom: 1.25rem;
-    font-weight: 600;
-}
-
-.form-banner.error {
-    background-color: #FFF8F7;
-    border: 1px solid #B42318;
-    color: #B42318;
-}
-
-.form-banner.success {
-    background-color: #F1F6F4;
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
-}
