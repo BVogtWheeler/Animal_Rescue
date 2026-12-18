@@ -372,6 +372,6 @@ clearFormDraft();
 form.reset();
 feedback.hidden = false;
 feedback.className = "form-banner success";
-feedback.textContent = Thank you, ${userName}! Your interest in "${chosenProgram}" has been recorded. Our team will reach out soon.;
+feedback.textContent = Thank you, ${userName}! Your interest in "${chosenProgram}" has been recorded. Our team will reach out soon.`;
 });
 }
