@@ -335,43 +335,6 @@ function validateAllFields() {
   );
 }
 
-function setupFormValidation() {
-const form = document.getElementById("interest-form");
-const feedback = document.getElementById("form-feedback");
-if (!form) return;
-// Save draft & clear errors live as the user types/selects
-form.addEventListener("input", (event) => {
-saveFormDraft();
-const id = event.target.id;
-if (id === "name") validateName();
-if (id === "email") validateEmail();
-if (id === "phone") validatePhone();
-if (id === "message") validateMessage();
-});
-form.addEventListener("change", (event) => {
-saveFormDraft();
-const id = event.target.id;
-if (id === "interest") validateSelect("interest", "Please select how you would like to help.");
-if (id === "availability") validateSelect("availability", "Please choose your general availability.");
-});
-// Prevent invalid submission, show feedback, and clear draft on valid submit
-form.addEventListener("submit", (event) => {
-event.preventDefault();
-if (!validateAllFields()) {
-feedback.hidden = false;
-feedback.className = "form-banner error";
-feedback.textContent = "Please fix the highlighted fields below before submitting your form.";
-const firstInvalid = form.querySelector(".input-invalid");
-if (firstInvalid) firstInvalid.focus();
-return;
-}
-const userName = document.getElementById("name").value.trim();
-const interestSelect = document.getElementById("interest");
-const chosenProgram = interestSelect.options[interestSelect.selectedIndex].text;
-clearFormDraft();
-form.reset();
-feedback.hidden = false;
-feedback.className = "form-banner success";
 feedback.textContent = `Thank you, ${userName}! Your interest in "${chosenProgram}" has been recorded. Our team will reach out soon.`;
 });
 }
