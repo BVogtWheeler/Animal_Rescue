@@ -40,6 +40,7 @@ let checkedIds = [];
 // 2. INITIALIZATION
 // =========================================
 document.addEventListener("DOMContentLoaded", () => {
+  setupProgramInterestLinks();
   loadChecklistState();
   renderChecklist();
   updateProgressBar();
@@ -48,6 +49,19 @@ document.addEventListener("DOMContentLoaded", () => {
   loadFormDraft();
   setupFormValidation();
 });
+function setupProgramInterestLinks() {
+  const interestLinks = document.querySelectorAll("a[data-interest]");
+  if (!interestLinks.length) return;
+
+  interestLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const selectedInterest = link.dataset.interest;
+      const existingDraft = JSON.parse(localStorage.getItem(STORAGE_KEYS.formDraft) || "{}");
+      existingDraft.interest = selectedInterest;
+      localStorage.setItem(STORAGE_KEYS.formDraft, JSON.stringify(existingDraft));
+    });
+  });
+}
 
 // =========================================
 // 3. CHECKLIST & PROGRESS BAR FUNCTIONS
@@ -172,10 +186,18 @@ function loadFormDraft() {
   if (!saved) return;
 
   const draft = JSON.parse(saved);
-  if (draft.name) document.getElementById("name").value = draft.name;
-  if (draft.email) document.getElementById("email").value = draft.email;
-  if (draft.interest) document.getElementById("interest").value = draft.interest;
-  if (draft.availability) document.getElementById("availability").value = draft.availability;
+  const nameEl = document.getElementById("name");
+  const emailEl = document.getElementById("email");
+  const interestEl = document.getElementById("interest");
+  const availabilityEl = document.getElementById("availability");
+  
+  if (draft.name && nameE1) nameE1.value = draft.name;
+  if (draft.email && emailE1) emailE1.value = draft.email;
+  if (draft.interest && interestE1) {
+    interestE1.value = draft.interest;
+    clearFieldError(interest);
+  }
+  if (draft.availability && availabilityE1) availabilityE1.value = draft.availability;
 }
 
 function showFieldError(fieldId, message) {
